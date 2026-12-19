@@ -826,7 +826,7 @@ const BlowhornDesktopSchema: Record<string, unknown> = {
                             "maxItems": 200,
                             "items": {
                               "type": "object",
-                              "description": "An account a profile acts through: a secret-free projection of the Connection the connection routes (getConnections, getProfileConnections) answer. Every field carries the value the Connection's field of the same name carries there, `status` included (for a desktop connection, its heartbeat liveness as those routes present it). It carries no secret: `credentialId` names the credential that holds the account's secret, which stays readable only through getCredentialById under its own rules, and `metadata` keeps only the two keys DestinationConnectionMetadata declares (`url` and `userId`); every other metadata key a connection can hold (install details, provider tokens) is left out. The connection's `description`, `credentialSchema`, `connectionSchema`, `styles`, `transitionMap`, `modelReference` and `environments` are not part of it.",
+                              "description": "An account a profile acts through: a secret-free projection of the Connection the connection routes (getConnections, getProfileConnections) answer. Every field carries the value the Connection's field of the same name carries there, `status` included (for a desktop connection, its heartbeat liveness as those routes present it). It carries no secret: `credentialId` names the credential that holds the account's secret, which stays readable only through getCredentialById under its own rules, and `metadata` keeps only the keys DestinationConnectionMetadata declares (`url`, `userId` and `expiresAt`); every other metadata key a connection can hold (install details, provider tokens) is left out. The connection's `description`, `credentialSchema`, `connectionSchema`, `styles`, `transitionMap`, `modelReference` and `environments` are not part of it.",
                               "additionalProperties": false,
                               "required": [
                                 "id",
@@ -917,6 +917,12 @@ const BlowhornDesktopSchema: Record<string, unknown> = {
                                       "minLength": 1,
                                       "maxLength": 512,
                                       "x-order": 2
+                                    },
+                                    "expiresAt": {
+                                      "description": "When the destination sign-in ends, as last observed by the client.",
+                                      "x-order": 3,
+                                      "type": "string",
+                                      "format": "date-time"
                                     }
                                   }
                                 },
@@ -5224,7 +5230,7 @@ const BlowhornDesktopSchema: Record<string, unknown> = {
                   "maxItems": 200,
                   "items": {
                     "type": "object",
-                    "description": "An account a profile acts through: a secret-free projection of the Connection the connection routes (getConnections, getProfileConnections) answer. Every field carries the value the Connection's field of the same name carries there, `status` included (for a desktop connection, its heartbeat liveness as those routes present it). It carries no secret: `credentialId` names the credential that holds the account's secret, which stays readable only through getCredentialById under its own rules, and `metadata` keeps only the two keys DestinationConnectionMetadata declares (`url` and `userId`); every other metadata key a connection can hold (install details, provider tokens) is left out. The connection's `description`, `credentialSchema`, `connectionSchema`, `styles`, `transitionMap`, `modelReference` and `environments` are not part of it.",
+                    "description": "An account a profile acts through: a secret-free projection of the Connection the connection routes (getConnections, getProfileConnections) answer. Every field carries the value the Connection's field of the same name carries there, `status` included (for a desktop connection, its heartbeat liveness as those routes present it). It carries no secret: `credentialId` names the credential that holds the account's secret, which stays readable only through getCredentialById under its own rules, and `metadata` keeps only the keys DestinationConnectionMetadata declares (`url`, `userId` and `expiresAt`); every other metadata key a connection can hold (install details, provider tokens) is left out. The connection's `description`, `credentialSchema`, `connectionSchema`, `styles`, `transitionMap`, `modelReference` and `environments` are not part of it.",
                     "additionalProperties": false,
                     "required": [
                       "id",
@@ -5315,6 +5321,12 @@ const BlowhornDesktopSchema: Record<string, unknown> = {
                             "minLength": 1,
                             "maxLength": 512,
                             "x-order": 2
+                          },
+                          "expiresAt": {
+                            "description": "When the destination sign-in ends, as last observed by the client.",
+                            "x-order": 3,
+                            "type": "string",
+                            "format": "date-time"
                           }
                         }
                       },
@@ -5810,7 +5822,7 @@ const BlowhornDesktopSchema: Record<string, unknown> = {
             "maxItems": 200,
             "items": {
               "type": "object",
-              "description": "An account a profile acts through: a secret-free projection of the Connection the connection routes (getConnections, getProfileConnections) answer. Every field carries the value the Connection's field of the same name carries there, `status` included (for a desktop connection, its heartbeat liveness as those routes present it). It carries no secret: `credentialId` names the credential that holds the account's secret, which stays readable only through getCredentialById under its own rules, and `metadata` keeps only the two keys DestinationConnectionMetadata declares (`url` and `userId`); every other metadata key a connection can hold (install details, provider tokens) is left out. The connection's `description`, `credentialSchema`, `connectionSchema`, `styles`, `transitionMap`, `modelReference` and `environments` are not part of it.",
+              "description": "An account a profile acts through: a secret-free projection of the Connection the connection routes (getConnections, getProfileConnections) answer. Every field carries the value the Connection's field of the same name carries there, `status` included (for a desktop connection, its heartbeat liveness as those routes present it). It carries no secret: `credentialId` names the credential that holds the account's secret, which stays readable only through getCredentialById under its own rules, and `metadata` keeps only the keys DestinationConnectionMetadata declares (`url`, `userId` and `expiresAt`); every other metadata key a connection can hold (install details, provider tokens) is left out. The connection's `description`, `credentialSchema`, `connectionSchema`, `styles`, `transitionMap`, `modelReference` and `environments` are not part of it.",
               "additionalProperties": false,
               "required": [
                 "id",
@@ -5901,6 +5913,12 @@ const BlowhornDesktopSchema: Record<string, unknown> = {
                       "minLength": 1,
                       "maxLength": 512,
                       "x-order": 2
+                    },
+                    "expiresAt": {
+                      "description": "When the destination sign-in ends, as last observed by the client.",
+                      "x-order": 3,
+                      "type": "string",
+                      "format": "date-time"
                     }
                   }
                 },
@@ -5948,7 +5966,7 @@ const BlowhornDesktopSchema: Record<string, unknown> = {
       },
       "BlowhornDesktopAccount": {
         "type": "object",
-        "description": "An account a profile acts through: a secret-free projection of the Connection the connection routes (getConnections, getProfileConnections) answer. Every field carries the value the Connection's field of the same name carries there, `status` included (for a desktop connection, its heartbeat liveness as those routes present it). It carries no secret: `credentialId` names the credential that holds the account's secret, which stays readable only through getCredentialById under its own rules, and `metadata` keeps only the two keys DestinationConnectionMetadata declares (`url` and `userId`); every other metadata key a connection can hold (install details, provider tokens) is left out. The connection's `description`, `credentialSchema`, `connectionSchema`, `styles`, `transitionMap`, `modelReference` and `environments` are not part of it.",
+        "description": "An account a profile acts through: a secret-free projection of the Connection the connection routes (getConnections, getProfileConnections) answer. Every field carries the value the Connection's field of the same name carries there, `status` included (for a desktop connection, its heartbeat liveness as those routes present it). It carries no secret: `credentialId` names the credential that holds the account's secret, which stays readable only through getCredentialById under its own rules, and `metadata` keeps only the keys DestinationConnectionMetadata declares (`url`, `userId` and `expiresAt`); every other metadata key a connection can hold (install details, provider tokens) is left out. The connection's `description`, `credentialSchema`, `connectionSchema`, `styles`, `transitionMap`, `modelReference` and `environments` are not part of it.",
         "additionalProperties": false,
         "required": [
           "id",
@@ -6039,6 +6057,12 @@ const BlowhornDesktopSchema: Record<string, unknown> = {
                 "minLength": 1,
                 "maxLength": 512,
                 "x-order": 2
+              },
+              "expiresAt": {
+                "description": "When the destination sign-in ends, as last observed by the client.",
+                "x-order": 3,
+                "type": "string",
+                "format": "date-time"
               }
             }
           },
@@ -6097,6 +6121,12 @@ const BlowhornDesktopSchema: Record<string, unknown> = {
             "minLength": 1,
             "maxLength": 512,
             "x-order": 2
+          },
+          "expiresAt": {
+            "description": "When the destination sign-in ends, as last observed by the client.",
+            "x-order": 3,
+            "type": "string",
+            "format": "date-time"
           }
         }
       },

@@ -2,6 +2,8 @@
 
 See https://docs.meshery.io/project/releases
 
+- **Connections (v1beta3), destination sign-in expiry**: `DestinationConnectionMetadata` gains optional `expiresAt`, an RFC 3339 `date-time` recording when the destination sign-in last observed by a client ends. The shared `DestinationConnectionExpiresAt` component is reused by OAuth connection metadata, and the Blowhorn desktop account projection carries it with `url` and `userId`. Absent means unknown and a past value means signed out. Contract: `docs/blowhorn-desktop-contract.md`.
+
 ## Unreleased
 
 - **Content items (v1beta3), Bluesky has one platform value (breaking for Go and TypeScript users of `bsky`)**: `ContentItemPlatform`, the type of `ContentItemData.platform` and so of `ContentItemPayload` and `ContentItemFieldsPayload`, drops `bsky`; `bluesky` is the only Bluesky value, matching the platforms the posting client publishes to. The enum lists only the canonical values that generated clients and the hosted MCP server send; the description now says matching is case-insensitive: on create, replace and merge the server accepts a listed platform in any case, and `bsky`, and stores the canonical lower-case value (`bsky` as `bluesky`), and an unknown platform is still refused with `400`. Every other value, `twitter` included, is unchanged. The Go constant `ContentItemPlatformBsky` and the TypeScript `"bsky"` member are removed. **Migration**: generated clients send `bluesky`. Meshery Cloud already folds case and `bsky` on write and migrated its stored rows to the canonical value (layer5io/meshery-cloud#6827); Blowhorn already sends `bluesky` and refreshes its vendored copy. Tracking: #1532. Contract: `docs/content-item-contract.md`.

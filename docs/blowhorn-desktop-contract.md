@@ -72,7 +72,9 @@ answers reach and fails on such a property at any depth.
   of its fields has the name, type and value of the `Connection` field it
   copies, `status` included as the connection routes present it.
   `credentialId` is a reference only. `metadata` keeps only the two keys
-  `DestinationConnectionMetadata` declares (`url`, `userId`) and is closed.
+  `DestinationConnectionMetadata` declares (`url`, `userId`, `expiresAt`) and is
+  closed. `expiresAt` is the last observed end of the destination sign-in;
+  absent means unknown and a past value means the account is signed out.
 - **Members.** `getUsersForOrg` serializes each member's raw `preferences`,
   which can hold a `grafanaApiKey`. The shell uses `SearchableUser` instead
   (id, username, names, email, avatar, `deletedAt`), which has no roles,

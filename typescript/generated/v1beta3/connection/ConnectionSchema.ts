@@ -19123,6 +19123,11 @@ const ConnectionSchema: Record<string, unknown> = {
           "CoreKindGithub"
         ]
       },
+      "DestinationConnectionExpiresAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "When the sign-in held by a publishing-destination connection ends, as the client last read it. Absent means unknown; a time in the past means the account is signed out. This shared definition is also used by OAuth connection metadata."
+      },
       "DestinationConnectionMetadata": {
         "type": "object",
         "additionalProperties": true,
@@ -19139,6 +19144,11 @@ const ConnectionSchema: Record<string, unknown> = {
             "minLength": 1,
             "maxLength": 512,
             "description": "The platform's durable identifier for the account this connection is for, when known. Always a string, even when the platform writes the identifier as a number. Absent until it is first observed; once recorded it is the account the connection is for."
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the sign-in held by a publishing-destination connection ends, as the client last read it. Absent means unknown; a time in the past means the account is signed out. This shared definition is also used by OAuth connection metadata."
           }
         }
       },

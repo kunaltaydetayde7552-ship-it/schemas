@@ -803,6 +803,11 @@ export interface components {
          */
         CoreKind: "meshery" | "kubernetes" | "prometheus" | "grafana" | "github";
         /**
+         * Format: date-time
+         * @description When the sign-in held by a publishing-destination connection ends, as the client last read it. Absent means unknown; a time in the past means the account is signed out. This shared definition is also used by OAuth connection metadata.
+         */
+        DestinationConnectionExpiresAt: string;
+        /**
          * @description The known keys of `metadata` on a publishing-destination connection
          *     (a connection whose kind is a Platform value). `url` is the public
          *     URL of the target (profile, page, channel, repository, blog), an
@@ -820,6 +825,11 @@ export interface components {
             url?: string;
             /** @description The platform's durable identifier for the account this connection is for, when known. Always a string, even when the platform writes the identifier as a number. Absent until it is first observed; once recorded it is the account the connection is for. */
             userId?: string;
+            /**
+             * Format: date-time
+             * @description When the sign-in held by a publishing-destination connection ends, as the client last read it. Absent means unknown; a time in the past means the account is signed out. This shared definition is also used by OAuth connection metadata.
+             */
+            expiresAt?: string;
         } & {
             [key: string]: unknown;
         };

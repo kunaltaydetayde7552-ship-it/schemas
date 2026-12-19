@@ -385,8 +385,8 @@ components:
         present it). It carries no secret: `credentialId` names the
         credential that holds the account's secret, which stays readable only
         through getCredentialById under its own rules, and `metadata` keeps
-        only the two keys DestinationConnectionMetadata declares (`url` and
-        `userId`); every other metadata key a connection can hold (install
+        only the keys DestinationConnectionMetadata declares (`url`, `userId`
+        and `expiresAt`); every other metadata key a connection can hold (install
         details, provider tokens) is left out. The connection's
         `description`, `credentialSchema`, `connectionSchema`, `styles`,
         `transitionMap`, `modelReference` and `environments` are not part
@@ -488,6 +488,10 @@ components:
           minLength: 1
           maxLength: 512
           x-order: 2
+        expiresAt:
+          $ref: "../connection/api.yml#/components/schemas/DestinationConnectionExpiresAt"
+          description: When the destination sign-in ends, as last observed by the client.
+          x-order: 3
 
     BlowhornDesktopCounts:
       type: object

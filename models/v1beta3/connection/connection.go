@@ -657,6 +657,9 @@ type DesktopPlatformSessions struct {
 	Sessions PlatformSessionList `json:"sessions" yaml:"sessions"`
 }
 
+// DestinationConnectionExpiresAt When the sign-in held by a publishing-destination connection ends, as the client last read it. Absent means unknown; a time in the past means the account is signed out. This shared definition is also used by OAuth connection metadata.
+type DestinationConnectionExpiresAt = time.Time
+
 // DestinationConnectionMetadata The known keys of `metadata` on a publishing-destination connection
 // (a connection whose kind is a Platform value). `url` is the public
 // URL of the target (profile, page, channel, repository, blog), an
@@ -669,6 +672,9 @@ type DesktopPlatformSessions struct {
 // present. The secret stays in the credential named by `credentialId`
 // and never appears here.
 type DestinationConnectionMetadata struct {
+	// ExpiresAt When the sign-in held by a publishing-destination connection ends, as the client last read it. Absent means unknown; a time in the past means the account is signed out. This shared definition is also used by OAuth connection metadata.
+	ExpiresAt *DestinationConnectionExpiresAt `json:"expiresAt,omitempty" yaml:"expiresAt,omitempty"`
+
 	// Url Absolute https URL of the destination account page, channel, repository or blog.
 	Url *string `json:"url,omitempty" yaml:"url,omitempty"`
 
@@ -1010,6 +1016,14 @@ func (a *DestinationConnectionMetadata) UnmarshalJSON(b []byte) error {
 		return err
 	}
 
+	if raw, found := object["expiresAt"]; found {
+		err = json.Unmarshal(raw, &a.ExpiresAt)
+		if err != nil {
+			return fmt.Errorf("error reading 'expiresAt': %w", err)
+		}
+		delete(object, "expiresAt")
+	}
+
 	if raw, found := object["url"]; found {
 		err = json.Unmarshal(raw, &a.Url)
 		if err != nil {
@@ -1044,6 +1058,13 @@ func (a *DestinationConnectionMetadata) UnmarshalJSON(b []byte) error {
 func (a DestinationConnectionMetadata) MarshalJSON() ([]byte, error) {
 	var err error
 	object := make(map[string]json.RawMessage)
+
+	if a.ExpiresAt != nil {
+		object["expiresAt"], err = json.Marshal(a.ExpiresAt)
+		if err != nil {
+			return nil, fmt.Errorf("error marshaling 'expiresAt': %w", err)
+		}
+	}
 
 	if a.Url != nil {
 		object["url"], err = json.Marshal(a.Url)
